@@ -19,7 +19,11 @@
   $_F5 (data)
  })
 
-инициирует POST-запрос на URL со строкой запроса ?type=stat_form_0609204&action=update и телом
+инициирует POST-запрос на URL со строкой запроса 
+
+ ?type=stat_form_0609204&action=update 
+
+и телом
 
  {"data":{"name":"v_03_01",value:123}}
 
