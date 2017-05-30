@@ -1,0 +1,36 @@
+= query =
+
+Запуск AJAX-запроса на JSON-данные, базовая обработка ответа.
+
+== Пример ==
+
+Допустим, [[$_REQUEST]] имеет значение:
+
+ $_REQUEST = {
+  type: "stat_form_0609204",
+  _secret: ['passwd']
+ }
+
+Тогда вызов
+
+ query ({action: 'update'}, {data: {
+  name: "v_03_01",
+  value: 123,
+  passwd: "p4$$w0rd"
+ }}, function (data) {
+  $_F5 (data)
+ })
+
+инициирует POST-запрос на URL /back/?type=stat_form_0609204&action=update с телом
+
+ {"name":"v_03_01",value:123}
+
+и дополнительным HTTP-заголовком
+
+ X-Request-Param-passwd: "p4$$w0rd"
+
+Если полученный ответ будет иметь код 200 OK, тип application/json и содержимое 
+
+ {"success":true, "content": {...}}
+
+то будет вызвана функция $_F5 с аргументом, равным значению, взятому по ключу "content". В противном случае будет инициирована обработка ошибки (см. ниже).
