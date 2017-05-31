@@ -4,17 +4,44 @@
 
 =Пример / параметры / результат=
 
-Допустим, view — jQuery-объект, построенный по HTML-документу, data — объект с данными, и на текущей странице есть вложенные элементы: body > main > article. Тогда вызов
+Допустим, view — jQuery-объект, построенный по HTML-документу
+
+<pre>
+ <div 
+   data-text="org.label" 
+   data-id-field="org.id"
+   class="official" />
+</pre>
+
+data — объект с данными:
+
+ {org: {id: 1, label: "Snake Oil Inc."}}
+
+, и тело HTML-документа текущем окне браузера имеет вид
+
+<pre>
+ <body>
+  <main>
+   <article>  ...waiting...  </article>
+  </main>
+ </body>
+</pre>
+
+Тогда после вызова
 
  fill (view, data, $('body > main > article'))
 
-замещает внутренность (все дочерние узлы) article результатом подстановки data во view. 
+оно будет заменено на 
 
-Того же эффекта можно добиться вызовом
-
- $('body > main > article').empty ().append (fill (view, data))
-
-Как именно подставляются данные, показано ниже.
+<pre>
+ <body>
+  <main>
+   <article>
+    <div class="official" data-id="1">Snake Oil Inc.</div>
+   </article>
+  </main>
+ </body>
+</pre>
 
 =Правила заполнения шаблона=
 
@@ -36,16 +63,18 @@
 
 === data-off / data-on: выключатели===
 
-Элементы с атрибутами data-off / data-on могут быть полностью удалены со страницы в зависимости от значения одноимённого поля данных: соответственно, при его истинном значении и в противном случае. Например, из следующих двух tr шаблона (с угловыми скобками — проблема github wiki):
+Элементы с атрибутами data-off / data-on могут быть полностью удалены со страницы в зависимости от значения одноимённого поля данных: соответственно, при его истинном значении и в противном случае. Например, из следующих двух tr шаблона:
 
-  (tr data-off="_read_only")
-   (th)Отчество:(/th)
+<pre>
+  <tr data-off="_read_only">
+   <th>Отчество:</th>
    ...
-  (/tr)
-  (tr data-on="_read_only")
-   (th)ФИО:(/th)
+  </tr>
+  <tr data-on="_read_only">
+   <th>ФИО:</th>
    ...
-  (/tr)
+  </tr>
+<pre>
 
 в результате будет отображён только один, в зависимости от data._read_only.
 
@@ -60,13 +89,14 @@
 Если для элемента прописан атрибут data-list, то соответствующее поле данных должно быть списком, а в результате fill данный элемент тиражируется и интерполируется при помощи той же fill.
 
 Пример (с угловыми скобками — проблема github wiki):
-
- (table class="list")
-  (tbody)
-   (tr data-list="orgs" data-uri="uri")
-    (td) (/td)
-    (td data-text="label")(/td)
-    (td data-text="stat_form_status.label" data-class="status_category.label")(/td)
-   (/tr)
-  (/tbody)
- (/table)
+<pre>
+ <table class="list">
+  <tbody>
+   <tr data-list="orgs" data-uri="uri">
+    <td> </td>
+    <td data-text="label"></td>
+    <td data-text="stat_form_status.label" data-class="status_category.label"></td>
+   </tr>
+  </tbody>
+ </table>
+<pre>
