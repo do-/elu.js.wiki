@@ -189,17 +189,34 @@
 
 === data-list: аналог map/for-each ===
 
-Если для элемента прописан атрибут data-list, то соответствующее поле данных должно быть списком, а в результате fill данный элемент тиражируется и интерполируется при помощи той же fill.
+Если для элемента прописан атрибут data-list, то соответствующее поле данных должно быть списком, а в результате fill данный элемент тиражируется и интерполируется при помощи той же fill. Например, для
 
-Пример (с угловыми скобками — проблема github wiki):
+<pre>
+ data = {stages: [
+  {uri="/stages/1", label="Первый этап", status: {label: "ok"}},
+  {uri="/stages/2", label="Второй этап", status: {label: "fail"}},
+ ]}
+</pre>
+
+шаблон
+
 <pre>
  <table class="list">
-  <tbody>
-   <tr data-list="orgs" data-uri="uri">
-    <td> </td>
-    <td data-text="label"></td>
-    <td data-text="stat_form_status.label" data-class="status_category.label"></td>
+   <tr data-list="stages" data-uri="uri">
+    <td data-text="label" data-class="status.label></td>
    </tr>
-  </tbody>
+ </table>
+</pre>
+
+превращается в
+
+<pre>
+ <table class="list">
+   <tr data-href="/stages/1">
+    <td class="ok"><span class=anchor>Первый этап</span></td>
+   </tr>
+   <tr data-href="/stages/2">
+    <td class="fail"><span class=anchor>Второй этап</span></td>
+   </tr>
  </table>
 </pre>
