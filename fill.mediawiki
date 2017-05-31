@@ -101,6 +101,20 @@
  <div id="html_source">Perl6 is &lt;b&gt;out&lt;/b&gt;!</div>
 </pre>
 
+=== data-img: вставка графики===
+
+Если одно из полей объекта данных содержит изображение (внимание: не HTTP-ссылку на изображение, а именно тело PNG- или JPEG- файла, закодированное в Base64), то его можно назначить фоном элемента, прописав ему соответствующий атрибут <code>data-img</code>. Для <code>data = {photo = "..."}</code>
+
+<pre>
+ <div data-img="photo" />
+</pre>
+
+превращается в
+
+<pre>
+ <div style="background-image:url(data:...)" />
+</pre>
+
 === data-class: установка CSS-класса===
 
 Значение соответствующей компоненты данных передаётся в вызов <code>jQuery.addClass()</code>. Например, для <code>data =
