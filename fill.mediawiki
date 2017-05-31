@@ -51,9 +51,31 @@
 
 === ._read_only: режим просмотра ===
 
-Если у объекта данных истинно поле <code>_read_only</code>, все поля ввода, кроме <code>hidden</code>, заменяются на span'ы с соответствующим текстом.
+Если у объекта данных истинно поле <code>_read_only</code>, все поля ввода, кроме <code>hidden</code>, заменяются на span'ы с соответствующим текстом. Например, для <code>data = {_read_only: 1, label: "foo"}</code> шаблон
 
-Для каждой группы полей типа <code>radio</code> все элементы, не подходящие по значению, удаляются каждый со своим непосредственным родителем.
+<pre>
+ <input name=label>
+</pre>
+
+превращается в
+
+<pre>
+ <span>foo</span>
+</pre>
+
+Для каждой группы полей типа <code>radio</code> все элементы, не подходящие по значению, удаляются каждый со своим непосредственным родителем, а подходящие — просто удаляются. Например, для <code>data = {_read_only: 1, id_status: 1}</code> шаблон
+
+<pre>
+ <div><input name=id_status value=1>New</div>
+ <div><input name=id_status value=2>In Progress</div>
+ <div><input name=id_status value=3>Terminated</div>
+</pre>
+
+превращается в
+
+<pre>
+ <div>New</div>
+</pre>
 
 == data-атрибуты ==
 
