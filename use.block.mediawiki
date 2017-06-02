@@ -43,3 +43,21 @@
        
  });
 </pre>
+
+Первые два параметра [[query]] могут быть и непусты. Например, если параметр <code>type</code> в AJAX-запросе отличен от [[$_REQUEST]].type ('users' вместо 'user'):
+
+<pre>
+  return function (done) {
+   query ({type: "users"}, {}, done)
+  }       
+ });
+</pre>
+
+или, скажем, передаются дополнительные параметры поиска:
+
+<pre>
+  return function (done) {
+   query ({}, {query: values ($(#queryForm))}, done)
+  }       
+ });
+</pre>
