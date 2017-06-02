@@ -50,7 +50,6 @@
   return function (done) {
    query ({type: "users"}, {}, done)
   }       
- });
 </pre>
 
 или, скажем, передаются дополнительные параметры поиска:
@@ -59,5 +58,4 @@
   return function (done) {
    query ({}, {query: values ($(#queryForm))}, done)
   }       
- });
 </pre>
