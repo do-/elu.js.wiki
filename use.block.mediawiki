@@ -30,6 +30,7 @@
  define ([], function () {
 
   ///  ... здесь определяются компоненты $_DO ... ///
+
   return function (done) {
 
    query (      // будет запущен AJAX-запрос 
