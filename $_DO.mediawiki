@@ -3,7 +3,7 @@
 Под "действием" понимается js-событие, переименованное в соответствии с логикой предметной области. Допустим, в файле <code>app/js/data/user.js</code> есть фрагмент
 
 <pre>
- <button name=delete>Удалить</button>
+ <button name=delete data-question="Вы уверены?">Удалить</button>
 </pre>
 
 Тогда щелчок мышью по этому элементу с точки зрения js является событием <code>click</code>, а с точки зрения приложения — действием <code>delete</code>.
@@ -17,4 +17,30 @@
   })
  }
 
-Далее, если в <code>app/js/view/user.js</code> шаблон заполняется функцией [[fill]], этот обработчик будет автоматически назначен данной кнопке: по $_REQUEST.type и button.name.
+Далее, если в <code>app/js/view/user.js</code> шаблон заполняется функцией [[fill]], этот обработчик будет автоматически обёрнут в confirm с заданным значением data-question и назначен данной кнопке: по $_REQUEST.type и button.name.
+
+= Пакетная генерация обработчиков =
+
+Допустим, на экране с $_REQUEST.type=stat_form присутствуют 4 кнопки:
+
+<pre>
+ <button name=clear data-question="Вы уверены, что хотите очистить эту форму? Все данные, введённые вручную, будут утеряны.">Очистить</button>
+ <button name=publish>Отправить</button>
+ <button name=kick>Отклонить</button>
+ <button name=accept>Принять</button>
+</pre>
+
+Для каждой из них требуется реализовать типовое действие: запустить запрос с type=stat_form и action, как на кнопке, а дождавшись ответа — обновить экран функцией [[$_F5]] (что прописано по умолчанию для [[query]], когда обработчик результата не задан явно). Можно написать:
+
+<pre>
+ $_DO.clear_stat_form   = function () { query ({action: 'clear'})   }
+ $_DO.publish_stat_form = function () { query ({action: 'publish'}) }
+ $_DO.kick_stat_form    = function () { query ({action: 'kick'})    }
+ $_DO.accept_stat_form  = function () { query ({action: 'accept'})  }
+</pre>
+
+Но при этом высока вероятность опечатки, да и просто обидно создавать столько дублей в коде. Все вышеперечисленные обработчики можно назначить одной строкой:
+
+<pre>
+    $_DO.route ('stat_form', ['accept', 'clear', 'kick', 'publish'])
+</pre>
