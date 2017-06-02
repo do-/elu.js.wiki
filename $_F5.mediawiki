@@ -1,1 +1,73 @@
-Это глобальная переменная, значение которой — функция, обновляющая текущий экран в соответствии с полученным объектом данных.
+Это глобальная переменная, значение которой — функция, обновляющая текущий экран в соответствии с полученным объектом данных. Она по умолчанию используется как обработчик полученных данных в функции [[query]].
+
+Вообще в elu.js основное содержимое экрана формируется функциями, которые возвращаются модулями <code>app/js/view/*.js</code> — и происходит это по ходу вызовов <code>use.block</code>. 
+
+Рассмотрим в качестве примера блок <code>stat_forms</code>: список форм статистической отчётности. Шаблон app/html/stat_forms.html имеет вид:
+
+<pre>
+ <main>
+  <table class="list">
+   <thead>
+    <tr class="search">
+     <th> </th>
+     <th>
+      <select name=id_stat_form_status>
+       <option></option>
+       <option data-list="stat_form_status" data-value="id" data-text="label"></option>
+      </select>
+     </th>
+    </tr>
+   </thead>
+   <tbody>
+    <tr data-list="orgs" data-uri="uri">
+     <td data-text="label"></td>
+     <td data-text="stat_form_status.label" data-class="status_category.label"></td>
+    </tr>
+   </tbody>
+  </table>
+ </main>
+</pre>
+
+Как видно, поле select с фильтром по статусу формы содержится прямо в "шапке" таблицы. И при click'е на него нужно фильтровать набор строк, не перезагружая данные.
+
+По ходу [[use.block]] ('stat_forms') последним шагом загружается requirejs-модуль <code>app/js/view/stat_forms.js</code>, возвращающий следующую функцию:
+<pre>
+ return function (
+  data, // сюда передаются данные, полученные AJAX-вызовом ?type=stat_forms
+  view  // это jQuery-объект, построенный по app/html/stat_forms.html
+ ) {
+  ...
+   // заполняем основной элемент экрана (article) полной таблицей
+  fill (view, data, $('body > main > article'))   
+  ...
+   // выделяем шаблон тела таблицы: без заголовка и панелей кнопок
+  var body = $('tbody', view)
+  ...
+   // определяем функцию, которая обновляет это тело, не трогая остального
+  $_F5 = function (data) {
+   $('body > main > article tbody').empty ().append (
+     fill (body, data).children ()
+    )
+  }
+  ...
+    // и теперь при каждом изменении фильтра по статусу
+  $('select').click (function () {
+   var v = values ($('tr.search'))   // определяем выбранное значение
+   $_F5 ({                           // и перерисовываем тело таблицы с набором данных,
+    orgs: data.orgs.filter (         // где список orgs отфильтрован
+     function (org) {return          // по такому критерию:
+      !v.id_stat_form_status         // либо фильтр не задан (тогда видны все строки)
+      || org.stat_form_status.id != v.id_stat_form_status // либо текущая строка подходит по значению статуса
+     }
+   )})
+  })
+ }
+</pre>
+
+Если же фильтровать надо не на клиенте, а на сервере, то на <code>$('select').click</code> можно назначить обработчик [[$_DO]].refresh_stat_forms, определяемый в <code>app/js/data/stat_forms.js</code>:
+
+<pre>
+ $_DO.refresh_stat_forms = function () {
+  query ({}, values ($('tr.search')))
+ }
+</pre>
