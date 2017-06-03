@@ -70,12 +70,12 @@
 Рассмотрим пример упрощённой схемы single sign on: если по ходу загрузки главного модуля выясняется, что [[$_USER]] не определён, то на сервер отправляется запрос ?type=sessions&action=create, в ответ на который долженприйти объект данных с карточкой текущего пользователя:
 
 <pre>
-    return function (done) {    
-        if ($_USER) return done ()                
-        query ({type: 'sessions', action: 'create'}, {}, function (data) {
-            if (!data || !data.user) redirect ('/')
-            setup_user (data.user)
-            done ()
-        })               
-    }
+ return function (done) {    
+  if ($_USER) return done ()                
+   query ({type: 'sessions', action: 'create'}, {}, function (data) {
+    if (!data || !data.user) redirect ('/')
+    setup_user (data.user)
+    done ()
+   })               
+ }
 </pre>
