@@ -6,14 +6,13 @@
  $_SESSION.beforeExpiry ($_SESSION.keepAlive)
 </pre>
 
-Само по себе время жизни, выраженное в минутах, берётся из <code>sessionStorage</code> по ключу <code>timeout</code>. В норме клиентское приложение должно получать данный параметр с сервера (поскольку жизненный цикл сессии поддерживается именно там, а время может быть изменено настройками). Оптимальный вариант для его передачи — аутентификация:
+Само по себе время жизни, выраженное в минутах, берётся из <code>sessionStorage</code> по ключу <code>timeout</code>. В норме клиентское приложение должно получать данный параметр с сервера (поскольку жизненный цикл сессии поддерживается именно там, а время может быть изменено настройками). Оптимальный вариант для его установки — вызов [[$_SESSION.start]] по ходу обработки успешного AJAX-ответа при аутентификации:
 
 <pre>
  query ({type: 'sessions', action: 'create'}, {}, function (data) {
   if (!data || !data.user) redirect ('/i/mint/index.html')
-   setup_user (data.user)            
-   $_SESSION.set ('timeout', data.timeout < 1 ? 1 : data.timeout)
-   done ()
+  $_SESSION.start (data.user, data.timeout)
+  done ()
  })
 </pre>
 
