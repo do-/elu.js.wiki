@@ -1,0 +1,17 @@
+Загружает XSLT-файл <code>app/xslt/{name}.xsl</code> (по умолчанию name=[[$_REQUEST]].type, можно переопределить 3-м параметром), сериализует результат в строку, которую передаёт как параметр заданной callback-функции.
+
+Пример:
+
+<pre>
+    $_DO.print_stat_form = function () {
+
+        var data = $('body > main > article').data ('data')
+
+        xslTransform (xmlDoc (data), function (s) {
+
+            s.saveAs ('stat_form_' + data.year + '.doc', 'application/msword')
+            
+        })
+
+    }
+</pre>
