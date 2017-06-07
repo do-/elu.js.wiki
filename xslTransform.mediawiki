@@ -28,7 +28,7 @@
 
 Ни одно поле, предназначенное для подстановки, не должно остаться пустым. Причём желательно использовать максимально "неудобные" допустимые значения: например, если для поля "фамилия" установлена максимальная длина 40, то туда имеет смысл подставить строку из 40 букв "Щ" и "Ы". В результате могут появиться некоторые вопросы к заказчику — и лучше всего разъяснить их именно на данном этапе.
 
-Все значения полей должны различаться (чтобы их можно было использовать в качестве опознавательных знаков). Удобно использовать строки из кириллических букв без пробелов, дефисов и т. п. — иначе есть риск, что строка будет порвана между несколькими XML-элементами. Во всяком случае, следует избегать значений, которые могут встретиться в самом Office XML ("space", "4" и т. п.)
+Все значения полей должны различаться (чтобы их можно было использовать в качестве опознавательных знаков). Удобно использовать строки из кириллических букв без пробелов, дефисов и т. п. — иначе есть риск, что текст будет порван между несколькими XML-элементами. Во всяком случае, следует избегать значений, которые могут встретиться в самом Office XML ("space", "4" и т. п.)
 
 ==Шаг 2. Получение исходного XML==
 
@@ -41,3 +41,41 @@
  my $dom = XML::LibXML -> load_xml (location => $ARGV [0]);
  print $dom -> toString (2);
 </pre>
+
+==Шаг 3. Вёрстка XSLT==
+
+Итак, у Вас перед глазами (открытый в текстовом редакторе) XML "лесенкой". Например, такого вида:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?mso-application progid="Word.Document"?>
+<pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage">
+  <pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml" pkg:padding="512">
+   ...
+  </pkg:part> 
+</pkg:package>
+</pre>
+
+Нужен — XSLT, который выдавал бы этот XML на выходе.
+
+==Шаг 3.1. Обёртка верхнего уровня ==
+
+Прежде всего, оставив на месте преамбулу (xml version=...), окружим всё имеющееся содержимое общим xsl:stylesheet и корневым xsl:template:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+ <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:template match="/">
+
+   <?mso-application progid="Word.Document"?>
+   <pkg:package xmlns:pkg="http://schemas.microsoft.com/office/2006/xmlPackage">
+    <pkg:part pkg:name="/_rels/.rels" pkg:contentType="application/vnd.openxmlformats-package.relationships+xml" pkg:padding="512">
+   ...
+    </pkg:part> 
+   </pkg:package>
+
+  </xsl:template>
+ </xsl:stylesheet>
+</pre>
+
