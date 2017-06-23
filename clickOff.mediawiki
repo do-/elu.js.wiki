@@ -1,0 +1,10 @@
+Совершает действие, прямо противоположное [[clickOn]]:
+
+* прекращает обработку событий <code>click<code>;
+* снимает класс <code>clickable<code>
+
+<pre>
+ if (!data.money) {
+  clickOff ($(button.pay))
+ }
+</pre>
