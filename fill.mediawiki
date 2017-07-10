@@ -25,16 +25,16 @@
  </main>
 </pre>
 
-Тогда после вызова
+Тогда, если по ходу [[use.block]] с именем блока <code>my_block<code> произвести вызов
 
  fill (view, data, $('main > article'))
 
-<code>main</code> примет вид
+, то <code>main</code> примет вид
 
 <pre>
   <main>
    <article>
-    <div class="official" data-id="1">Snake Oil Inc.</div>
+    <div data-block-name="my_block" class="official" data-id="1">Snake Oil Inc.</div>
    </article>
   </main>
 </pre>
