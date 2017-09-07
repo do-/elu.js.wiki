@@ -26,7 +26,7 @@
         $.each (r.files, function () {Base64file.upload (this.file, opt)})
 
 При передаче файла производится минимум 2 [[query]]:
-* первый — с <code>action=create</code>;
-* второй и последующие — с <code>action=update</code>.
+* первый — с <code>action</code>=<code>create</code>;
+* второй и последующие — с <code>action</code>=<code>update</code>.
 
 Значение параметра <code>type</code> у всех запросов совпадает (<code>opt.type</code>). Остальные — зависят от типа запроса (см. ниже).
