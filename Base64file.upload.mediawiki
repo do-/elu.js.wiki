@@ -8,19 +8,19 @@
         }
         
         var n = r.files.length
-
+        
         var check = setInterval (function () {
             if (n) return
             clearInterval (check)
             $_DO.apologize = $.noop
             location.reload ()
         }, 100)
-
+        
         var opt = {
             data       : data,
             type       : 'contract_files',                            
             onprogress : function (x, y) {sum += portion; $progress.val (sum)},
             onloadend  : function () {n --}
         }
-                   
+        
         $.each (r.files, function () {Base64file.upload (this.file, opt)})
