@@ -24,3 +24,7 @@
         }
         
         $.each (r.files, function () {Base64file.upload (this.file, opt)})
+
+При передаче файла производится минимум 2 [[query]]:
+* первый — с <code>action=create</code>;
+* второй и последующие — с <code>action=update</code>.
