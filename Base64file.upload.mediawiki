@@ -1,0 +1,26 @@
+Вызов этой функции инициирует серию [[query]], предназначенных для передачи на сервер заданного бинарного файла (или произвольного Blob'а).
+
+        var data = {
+            the_type     : $_REQUEST.type,
+            the_id       : $_REQUEST.id,
+            note         : r.note,
+            id_file_type : r.file_type.id,
+        }
+        
+        var n = r.files.length
+
+        var check = setInterval (function () {
+            if (n) return
+            clearInterval (check)
+            $_DO.apologize = $.noop
+            location.reload ()
+        }, 100)
+
+        var opt = {
+            data       : data,
+            type       : 'contract_files',                            
+            onprogress : function (x, y) {sum += portion; $progress.val (sum)},
+            onloadend  : function () {n --}
+        }
+                   
+        $.each (r.files, function () {Base64file.upload (this.file, opt)})
