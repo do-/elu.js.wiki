@@ -55,3 +55,61 @@
     $file -> {id}   = sql_do_insert (contract_files => $file);
     return $file -> {uuid};	
   }
+
+= Запрос update =
+
+Запросы на передачу тела файла содержат следующие параметры:
+
+* <code>type</code> (тот, который указан при вызове Base64file.upload в <code>opt.file</code>);
+* <code>id</code> (тот, что получен в ответе на запрос <code>create</code>);
+* <code>action</code> (всегда <code>update</code>);
+* <code>chunk</code> — часть тела файла, закодированная Base64.
+
+Длина <code>chunk</code> определяется <code>opt.portion</code>, по умолчанию это 128 Кб.
+
+Каждый последующий запрос выполняется только после получения ответа на предыдущий, так что на сервере можно приписывать каждый отрезок в конец временного файла.
+
+При получении ответа на каждый запрос Base64file.upload вызывает функцию <code>opt.onprogress</code> (если она определена) — для индикации состояния процесса.
+
+По завершении процедуры вызывается <code>opt.onloadend</code>.
+
+Последний update-запрос никак специально не помечается для сервера: имеется в виду, что тот в любом случае должен отслеживать переданный объём и завершать операцию, когда размер накопленного файла совпадёт с изначально заявленным размером.
+
+Примерный вид серверного обработчика:
+
+  sub do_update_contract_files {
+    
+    my $data = sql (contract_files => [
+        [fake  => $_REQUEST {sid}],
+        [uuid  => $_REQUEST {id}],
+        [LIMIT => 1],
+    ]); $data -> {id} or die "contract_file $_REQUEST{id} not found";
+    
+    my $chunk = MIME::Base64::decode ($_REQUEST {chunk});    
+    my $tmpfn = "/tmp/$data->{uuid}";    
+    my $old = 0 + -s $tmpfn;
+    my $new = length $chunk;    
+    my $on = $old + $new; $on <= $data -> {file_size} or die "$on bytes sent but only $data->{file_size} bytes claimed";
+        
+    open (F, ">>$tmpfn") or die "Can't append to $tmpfn:$!\n";
+    binmode F;
+    print F $chunk;
+    close (F);
+    
+    return if -s $tmpfn < $data -> {file_size};    
+    
+    my ($y, $m) = Date::Calc::Today ();
+    
+    my $path = sprintf ('%04d/%02d', $y, $m);
+    my $abs_path = $preconf -> {files} . '/' . $path;    
+    $data -> {file_name} =~ /\.\w+$/;    
+    my $ext = $&;
+    
+    File::Path::make_path ($abs_path);
+    File::Copy::move ($tmpfn, "$preconf->{files}/$data->{file_path}");
+        
+    $data -> {file_path} = "$path/$data->{uuid}$ext";    
+    $data -> {fake} = 0;
+    sql_do_update (contract_files => $data);
+    
+  }
