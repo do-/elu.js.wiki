@@ -51,7 +51,7 @@
 
   sub do_create_contract_files {
     my $file = $_REQUEST {file};	
-    $file -> {uuid}        = _new_uuid ();
-    $file -> {id} = sql_do_insert (contract_files => $file);
+    $file -> {uuid} = _new_uuid ();
+    $file -> {id}   = sql_do_insert (contract_files => $file);
     return $file -> {uuid};	
   }
