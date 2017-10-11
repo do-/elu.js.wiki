@@ -1,0 +1,80 @@
+Запуск AJAX-запроса, аналогичный [[query]], но не предполагающий ожидания ответа.
+
+Этот метод нужен при реализации долгих процедур, результата которых не имеет смысла ожидать ранее, чем через несколько секунд.
+
+В такой ситуации, когда ожидание долее 10 секунд нормально, ни в коем случае не следует использовать [[query]]: он выдаст ошибку при живом процессе.
+
+Увеличивать timeout -- не вариант, поскольку пользователь, долго глядя на одно и то же (хоть бы и вращающееся одно и то же), всё равно почувствует, что программа "зависла". Даже если это и не так.
+
+Необходимо поступить ровно противоположным образом: урезать timeout до нуля, гарантировав получение соответствующей ошибки (это и делает [[jerk]]) -- чтобы далее периодически опрашивать сервер о текущем состоянии дел (обычным [[query]]).
+
+Если [[query]] направляет свои запросы на URI <code>/_back</code>, то [[jerk]] -- на <code>/_back/_slow</code>. Это сделано для того, чтобы избежать ожидания не только на стороне клиента, но и proxy-сервером.
+
+= Пример =
+
+Здесь считается, что для текущего [[$_REQUEST]].type реализованы 2 запроса:
+
+* с action=import -- запуск процедуры
+* с part=import -- опрос текущего состояния.
+
+Последний возвращает структуру данных, у которой значение поля label по ходу процедуры описывает текущий прогресс (например, в процентах), а когда процесс прекращается, оно становится пустым.
+
+        jerk ({action: 'import'}, {}, function () {
+        
+            var t = setInterval (function () {
+            
+                query ({part: 'import'}, {}, function (data) {
+                
+                    if (data.label) {
+                      $('.progress').text (data.label)
+                    }
+                    else {
+                      clearInterval (t)
+                      grid.reload ()
+                    }                    
+                
+                })
+            
+            }, 1000)            
+        
+        })
+
+Соответствующий фрагмент app.conf:
+ 
+ location /_back {
+ 	
+ 	gzip on;
+ 	gzip_http_version 1.0;
+ 	gzip_types application/json application/vnd.ms-excel;
+ 
+ 	rewrite	/_back/? / break;
+ 
+ 	fastcgi_pass   my_fcgi;
+ 	fastcgi_connect_timeout 100ms;
+ 	fastcgi_ignore_client_abort on;
+ 	
+ 	include        fastcgi_params;
+ 	
+ 	access_log /$document_root/../../back/logs/rq.log Dia.pm.my;
+ 
+ } 
+ 
+ location /_back/_slow {
+ 	
+ 	rewrite	/_back/_slow/? / break;
+ 
+ 	fastcgi_pass   my_fcgi;
+ 	fastcgi_connect_timeout 100ms;
+ 	fastcgi_read_timeout 1ms;
+ 	
+ 	include        fastcgi_params;
+ 
+ 	access_log /$document_root/../../../back/logs/rq.log Dia.pm.my;
+ 
+ }
+
+Отметим, что у <code>/_back/_slow</code>:
+* минимальный <code>fastcgi_read_timeout</code>, что гарантирует моментальную выдачу 504 Gateway Time-out на любой запрос;
+* отсутствуют настройки gzip: сжимать тут нечего.
+
+То, что <code>fastcgi_pass</code> общий -- простой частный случай. Долгие операции вполне могут быть вынесены и на отдельный FastCGI-сервер.
