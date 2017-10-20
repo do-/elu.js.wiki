@@ -199,8 +199,10 @@
  <div id="html_source">Perl6 is &lt;b&gt;out&lt;/b&gt;!</div>
 </pre>
 
-==== Форматирование для data-text: data-default, data-digits====
+==== Форматирование содержимого для data-text: data-default, data-digits====
 
+===== Значение по умолчанию: data-default =====
+              
 По умолчанию значения <code>null</code> и <code>undefined</code> при подстановке заменяются на строку нулевой длины — и элемент с соответствующим <code>data-text</code> получается пустым.
 
 Если в данном фрагменте шаблона требуется заменять все пустые значения на некоторую константу, для этого можно воспользоваться атрибутом <code>data-default</code>:
@@ -208,6 +210,8 @@
 <pre>
  Оплачено: <div data-text=dt_payment data-default="пока что нет..."></div>
 </pre>
+
+===== Форматирование чисел: data-digits =====
 
 Для форматирования чисел предусмотрен атрибут <code>data-digits</code>. Если его значение — натуральное число, то значение при выводе превращается в js Number, а потом форматируется методом <code>toLocaleString</code> с соответствующим числом десятичных знаков:
 
@@ -222,6 +226,32 @@
 
 <pre>
  Число заходов: <div data-digits data-text=count></div>
+</pre>
+
+===== Форматирование дат: data-date =====
+
+Атрибут <code>data-date</code> без значения задаёт форматирование значений методом [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString Date.toLocaleDateString].
+
+<pre>
+ Дата рождения: <div data-date data-text=dt_birth></div>
+</pre>
+
+Само значение при этом может быть в формате 'YYYY-MM-DD' или 'ДД.ММ.ГГГГ' с произвольными разделителями и, возможно, постфиксом времени. В любом случае используются только первые 10 символов.
+
+Есть возможность указать набор опций <code>toLocaleDateString</code> — в качестве значения атрибута, в формате JSON:
+
+<pre>
+ Нынче у нас: <div data-date='{"month":"long"}' data-text=dt_now></div>
+</pre>
+
+===== Форматирование дат со временем: data-ts =====
+
+Если помимо даты требуется указать точное время, вместо <code>data-date</code> следует воспользоваться аналогичным атрибутом <code>data-ts</code>, соответствующим [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString Date.toLocaleString].
+
+В отличие от <code>data-date</code>, данные для <code>data-ts</code> должны соответствовать формату [https://en.wikipedia.org/wiki/ISO_8601 ISO 8601].
+
+<pre>
+ <div>Данные по состоянию на <span data-text=ts_stats data-ts></div>
 </pre>
 
 === data-img: вставка графики===
