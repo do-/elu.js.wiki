@@ -36,7 +36,7 @@
                 then: function () {grid.reload ()},
                 
             })
-
+ 
         })
 
 Соответствующий фрагмент app.conf:
