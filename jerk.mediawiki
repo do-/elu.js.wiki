@@ -20,23 +20,23 @@
 Последний возвращает структуру данных, у которой значение поля label по ходу процедуры описывает текущий прогресс (например, в процентах), а когда процесс прекращается, оно становится пустым.
  
         jerk ({action: 'import'}, {}, function () {
-        
-            var t = setInterval (function () {
             
-                query ({part: 'import'}, {}, function (data) {
-                
-                    if (data.label) {
-                      $('.progress').text (data.label)
-                    }
-                    else {
-                      clearInterval (t)
-                      grid.reload ()
-                    }                    
-                
-                })
+            var data = {label: 'Импорт...'}
             
-            }, 1000)            
-        
+            wait ({
+            
+            	interval: 1000,
+            
+                until: function () {                
+                    if (!data.label) return true                    
+                    $('.progress').text (data.label)
+                    query ({part: 'import'}, {}, function (d) {data = d}                
+                },
+            
+                then: function () {grid.reload ()},
+                
+            })
+
         })
 
 Соответствующий фрагмент app.conf:
