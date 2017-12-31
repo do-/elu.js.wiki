@@ -106,10 +106,11 @@
     my $ext = $&;
     
     File::Path::make_path ($abs_path);
+    $data -> {file_path} = "$path/$data->{uuid}$ext";	
     File::Copy::move ($tmpfn, "$preconf->{files}/$data->{file_path}");
-        
-    $data -> {file_path} = "$path/$data->{uuid}$ext";    
+	
     $data -> {fake} = 0;
+    delete $data -> {contract};	
     sql_do_update (contract_files => $data);
     
   }
