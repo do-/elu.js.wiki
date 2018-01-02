@@ -9,14 +9,20 @@ POST-запрос на получение файла для скачивания
   id: "E849AE72-3E17-11E7-89B6-B9174EA6B324"
  }
 
-Тогда вызов
-
+Тогда код
+ 
+ function label (cur, max) {return String (Math.round (100 * cur / max)) + '%'};
+ w2utils.lock (box, label (0, 1)); 
  download (
   {action: 'download_csv'}, 
-  {name: '03_5'}
+  {name: '03_5'},
+  {
+   onprogress: function (cur, max) {$('.w2ui-lock-msg').html ('<br><br>' + label (cur, max))},
+   onload:     function () {w2utils.unlock (box)},
+  }
  )
 
-инициирует POST-запрос на URL со строкой запроса
+покажет прогресс-индикатор (w2utils.lock) и инициирует POST-запрос на URL со строкой запроса
 
  ?type=stat_form_0609204&id=E849AE72-3E17-11E7-89B6-B9174EA6B324&action=download_csv
 
@@ -24,9 +30,13 @@ POST-запрос на получение файла для скачивания
 
  {"name":"03_5"}
 
+Далее по ходу получения тела файла он будет показывать прогресс (onprogress), а по окончании процесса скроет индикатор (onload).
+
 =Параметры=
 
-Такие же, как первые 2 параметра [[query]]. 
+Первые два -- такие же, как у [[query]].
+
+Третий -- набор callback'ов: onprogress и onload. Отметим, что onload вызывается по окончании передачи данных в любом случае: в том числе и аварийном. Поскольку зависший прогресс-индикатор не нужен никому.
 
 =Результат=
 
