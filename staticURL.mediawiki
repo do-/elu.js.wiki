@@ -7,7 +7,7 @@
 В примере ниже само подключение производится добавлением элемента LINK к HEAD, а целостность дизайна  — ожиданием ([[wait]]) того, чтобы к BODY применилось соответствующее форматирование (список шрифтов, содержащий  verySpecialFont):
 
         wait ({
-            until : function () {return /verySpecialFont/.test ($('body').css ('font'))},
+            until : function () {return /verySpecialFont/.test ($('body').css ('font-family'))},
             then  : function () {$_F5 (data, view)},
         })
 
