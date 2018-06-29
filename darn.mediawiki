@@ -1,9 +1,8 @@
-Создание полной копии js-объекта.
+Почти что синоним [https://developer.mozilla.org/en-US/docs/Web/API/Console/log console.log],, но принимает только один аргумент, зато выдаёт его в качестве результата.
 
-Имеет смысл при использовании глобальных переменных: в частности, созданных посредством jQuery.data ()
+Предназначена для отладочной печати в ситуациях вроде
 
 <pre>
-    var house = clone ($('body').data ('data').item)
-    
-    if (!house.usedyear) house.usedyear = 1600
+ fill (view, darn (data), $('main > article'))
+             // data не только подставится во view, но и будет выведена на консоль
 </pre>
