@@ -18,6 +18,10 @@
 == Сессии ==
 * [[$_SESSION.start]] — начало сессии пользователя
 * [[$_SESSION.end]] — прекращение сессии пользователя
+* [[$_SESSION.set]] — запись в sessionStorage
+* [[$_SESSION.get]] — чтение из sessionStorage
+* [[$_SESSION.delete]] — чтение с удалением из sessionStorage
+
 == Управление окнами/вкладками ==
 * [[redirect]] — перенаправление текущего окна
 * [[openTab]] — открытие новой вкладки
