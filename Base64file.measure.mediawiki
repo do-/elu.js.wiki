@@ -1,0 +1,26 @@
+Эта функция позволяет узнать длину и ширину изображения, для которого известно бинарное содержимое PNG-, JPEG- и т. п. файла, заданного в форме data url. При этом HTTP-ссылки на изображение может не существовать вовсе. Такая графика встречается при обработке событий drag'n'drop, загрузке локальных файлов через HTML5 File API и т. п.
+
+Пример:
+
+        var reader = new FileReader ()
+ 
+        reader.onload = function () {
+        
+            var url = reader.result
+            
+            Base64file.measure (url, function (dim) {
+            
+                var $png = $('#png')
+                                    
+                $png.css ({
+                    height: $png.width () * dim.height / dim.width,
+                    content: 'url(' + url + ')'
+                })
+                
+                $('input[name=img]').val (url.split (',') [1])
+ 
+            })
+             
+        }
+ 
+        reader.readAsDataURL (file)
