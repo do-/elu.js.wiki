@@ -19,6 +19,7 @@
         var opt = {
             data       : data,
             type       : 'contract_files',                            
+//          action     : {create: 'create', update: 'update'},
             onprogress : function (x, y) {sum += portion; $progress.val (sum)},
             onloadend  : function () {n --}
         }
@@ -26,14 +27,16 @@
         $.each (r.files, function () {Base64file.upload (this.file, opt)})
 
 При передаче файла производится минимум 2 [[query]]:
-* первый — с <code>action</code>=<code>create</code>;
-* второй и последующие — с <code>action</code>=<code>update</code>.
+* первый — с <code>action</code>=<code>opt.action.create</code>;
+* второй и последующие — с <code>action</code>=<code>opt.action.update</code>.
+
+Если <code>type</code> соответствует такой бизнес-сущности, как "файл", "вложение" и т. п., удобно не указывать опцию <code>action</code>, используя значения по умолчанию. Но для объектов вроде "договор" даже при условии уникальности файлового вложения может понадобиться развести операции со скалярными полями и с бинарным содержимым по разным действиям, прописав, например, <code>action: {update: 'append'}<code>.
 
 Значение параметра <code>type</code> у всех запросов совпадает (<code>opt.type</code>). Остальные — зависят от типа запроса (см. ниже).
 
-= Запрос create =
+= Запрос opt.action.create =
 
-Первый запрос, с <code>action</code>=<code>create</code>, предназначен для создания на сервере временного буфера, пригодного для дальнейшего приёма данных.
+Первый запрос, с <code>action</code>=<code>opt.action.create</code>, предназначен для создания на сервере временного буфера, пригодного для дальнейшего приёма данных.
 
 Из содержимого файла здесь не передаётся ни байта — только хэш-параметр <code>file</code>, где содержатся его:
 
@@ -58,20 +61,20 @@
     return $file -> {uuid};          # либо return {id => $file -> {uuid}};
   }
 
-= Запрос update =
+= Запрос opt.action.update =
 
 Запросы на передачу тела файла содержат следующие параметры:
 
 * <code>type</code> (тот, который указан при вызове Base64file.upload в <code>opt.file</code>);
-* <code>id</code> (тот, что получен в ответе на запрос <code>create</code>);
-* <code>action</code> (всегда <code>update</code>);
-* <code>chunk</code> — часть тела файла, закодированная Base64.
+* <code>id</code> (тот, что получен в ответе на запрос <code>opt.action.create</code>);
+* <code>action</code> (значение <code>opt.action.update</code>);
+* <code>chunk</code> — часть тела файла, закодированная в Base64.
 
 Длина <code>chunk</code> определяется <code>opt.portion</code>, по умолчанию это 128 Кб.
 
 Каждый последующий запрос выполняется только после получения ответа на предыдущий, так что на сервере можно приписывать каждый отрезок в конец временного файла.
 
-При получении ответа на каждый запрос Base64file.upload вызывает функцию <code>opt.onprogress</code> (если она определена) — для индикации состояния процесса.
+При получении ответа на каждый запрос <code>Base64file.upload</code> вызывает функцию <code>opt.onprogress</code> (если она определена) — для индикации состояния процесса.
 
 По завершении процедуры вызывается <code>opt.onloadend</code>.
 
