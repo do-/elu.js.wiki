@@ -19,7 +19,7 @@
         var opt = {
             data       : data,
             type       : 'contract_files',                            
-//          action     : {create: 'create', update: 'update'},
+  //        action     : {create: 'create', update: 'update'},
             onprogress : function (x, y) {sum += portion; $progress.val (sum)},
             onloadend  : function () {n --}
         }
