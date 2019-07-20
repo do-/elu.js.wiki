@@ -1,0 +1,6 @@
+Эта функция записывает в <code>localStorage</code>: 
+* либо скалярную строку (тогда она дублирует <code>localStorage.setItem</code>);
+* либо объект (то же + <code>JSON.stringify</code>);
+
+ $_LOCAL.set ('active_tab', 'my_object_editing_history')
+ $_LOCAL.set ('user', $_USER)
