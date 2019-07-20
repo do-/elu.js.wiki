@@ -2,5 +2,4 @@
 * либо скалярную строку (тогда она дублирует <code>sessionStorage.setItem</code>);
 * либо объект (то же + <code>JSON.stringify</code>);
 
- $_SESSION.set ('active_tab', 'my_object_editing_history')
  $_SESSION.set ('record', {id: $_REQUEST.id})
