@@ -6,7 +6,7 @@
 
 Например, если в HTML-коде присутствует
 
- <button name=show_help data-block-name=menu data-data-hotkey=F1>Помогите!</button>
+ <button name=show_help data-block-name=menu data-hotkey=F1>Помогите!</button>
 
 то нажатие клавиши <code>F1</code> будет обработано как <code>click</code> на данном элементе (будет вызвана <code>$_DO.show_help_menu ()</code>), а действие по умолчанию -- прервано посредством [[blockEvent]] (и справка браузера не отобразится).
 
