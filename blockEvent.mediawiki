@@ -1,4 +1,4 @@
-Вспомогательная функция, комбинирующая все известные способов подавить последующую обработку заданного события:
+Вспомогательная функция, комбинирующая все известные способы отменить последующую обработку заданного события:
 * [https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault preventDefault];
 * [https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation stopPropagation];
 * [https://developer.mozilla.org/en-US/docs/Web/API/Event/stopImmediatePropagation stopImmediatePropagation].
