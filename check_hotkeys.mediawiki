@@ -1,4 +1,4 @@
-Эта функция предназначена для глобального прослушивания jQuery-событий <code>keypress</code>:
+Эта функция предназначена для глобального прослушивания jQuery-событий <code>keydown</code>:
 
  $(window).keydown (check_hotkeys)
 
@@ -17,3 +17,10 @@
    buttons: [{name: 'update', text: 'Ctrl-Enter', attr: {"data-hotkey": "Ctrl-Enter"}}],
    close:   function () {$(this).dialog ("destroy")},
  }).dialog ("widget")
+
+Отличие <code>data-hotkey</code> от стандартного для HTML 5 <code>[https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/accesskey accesskey]</code> состоит в том, что последний предполагает использование обязательной (причём разной для разных браузеров и платформ) клавиши-модификатора, а в <code>data-hotkey</code> набор клавиш задаётся явно и однозначно. Например:
+
+ F4
+ Ctrl-N
+ Alt-F2
+ Ctrl-Alt-Shift-Enter
