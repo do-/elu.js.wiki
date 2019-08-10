@@ -1,0 +1,8 @@
+Вспомогательная функция, комбинирующая все известные способов подавить последующую обработку заданного события:
+* [https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault preventDefault];
+* [https://developer.mozilla.org/en-US/docs/Web/API/Event/stopPropagation stopPropagation];
+* [https://developer.mozilla.org/en-US/docs/Web/API/Event/stopImmediatePropagation stopImmediatePropagation].
+
+Пример: блокировка справки браузера.
+
+ $(window).keydown (e => {if (e.key == 'F1') blockEvent (e)})
