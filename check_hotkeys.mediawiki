@@ -3,3 +3,15 @@
  $(window).keydown (check_hotkeys)
 
 Если такая строка исполняется по ходу загрузки страницы, то далее все нажатия на клавиши проверяются на предмет соответствия значениям атрибутов <code>data-hotkey</code> кнопок (элементов <code>BUTTON</code>), присутствующих в DOM текущего окна.
+
+Например, если в HTML-коде присутствует
+
+ <button name=show_help data-block-name=menu data-data-hotkey=F1>Помогите!</button>
+
+то нажатие клавиши <code>F1</code> будет обработано как <code>click</code> на данном элементе (будет вызвана <code>$_DO.show_help_menu ()</code>), а действие по умолчанию -- прервано посредством [[blockEvent]] (и справка браузера не отобразится).
+
+ let $view = fill (await use.jq ('task_comment'), it).dialog ({width: 635,
+   modal:   true,
+   buttons: [{name: 'update', text: 'Ctrl-Enter', attr: {"data-hotkey": "Ctrl-Enter"}}],
+   close:   function () {$(this).dialog ("destroy")},
+ }).dialog ("widget")
