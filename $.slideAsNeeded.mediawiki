@@ -8,4 +8,15 @@
 
 Если же jq-объект уже имеет необходимый признак видимости, никаких изменений производиться не будет.
 
-Для переключения видимости без эффекта slide можно применить другую функцию: [[$.showIf]].
+Пример обработчика [http://w2ui.com/web/docs/1.5/w2form.onChange w2form.onChange], который реагирует на переключение селектора <code>absentrepresentatives</code> и если там устанавливается <code>id="0"</code>, то открывает зависимую текстовую область и фокусирует на ней ввод:
+
+ onChange: function (e) {			
+  switch (e.target) {
+   case "absentrepresentatives": 
+    return $('#div_representativesregionpersons')
+     .slideAsNeeded (e.value_new.id == "0", 
+       {complete: () => $('#representativesregionpersons:visible').focus ()})
+   }
+ },
+
+Для переключения видимости без эффекта slide (то есть при загрузке страницы / показе формы) можно применить другую функцию: [[$.showIf]].
