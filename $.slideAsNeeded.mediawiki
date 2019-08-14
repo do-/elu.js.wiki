@@ -16,6 +16,7 @@
     return $('#div_representativesregionpersons')
      .slideAsNeeded (e.value_new.id == "0", 
        {complete: () => $('#representativesregionpersons:visible').focus ()})
+         // благодаря селектору `:visible`, при сокрытии поля `focus` не будет вызван
    }
  },
 
