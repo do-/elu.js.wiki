@@ -7,3 +7,5 @@
 Если в момент этого вызова для <code>nav</code> свойство <code>display</code> имеет значение <code>none</code>, а  <code>data.isNavigationOpen</code> истинно (то есть <code>nav</code> скрыт, а должен быть показан), то будет вызван <code>$('nav').slideDown(jqOptions)</code>; в обратной ситуации (<code>block</code> и ложное значение) - <code>$('nav').slideUp(jqOptions)</code>.
 
 Если же jq-объект уже имеет необходимый признак видимости, никаких изменений производиться не будет.
+
+Для переключения видимости без эффекта slide можно применить другую функцию: [[$.showIf]].
