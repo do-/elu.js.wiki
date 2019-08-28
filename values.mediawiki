@@ -34,8 +34,8 @@
 
 Функция values возвращает js-объект, ключами которого являются имена (атрибут name) полей <code>input</code> (кроме <code>type=password</code>), <code>textarea</code> и <code>select</code>, а значениями — то, что вернула для них функция jQuery.val().
 
-=== Учёт конфиденциальных данных ===
+=== $_REQUEST._secret: передача конфиденциальных данных ===
 
-Имена полей типа <code>password</code> собираются в массив <code>$_REQUEST._secret</code>. Функция [[query]] передаёт упомянутые там поля не в JSON-теле POST-запроса, а в дополнительных HTTP-заголовках X-Request-Param-...
+Имена полей типа <code>password</code> собираются в массив <code>$_REQUEST._secret</code>. Вызов await [[response]] ([[query]]) передаёт упомянутые там поля не в JSON-теле POST-запроса, а в дополнительных HTTP-заголовках X-Request-Param-..., что позволяет скрыть их от автоматического логирования.
 
 
