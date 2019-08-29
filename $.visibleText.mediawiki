@@ -1,0 +1,5 @@
+Аналог jQuery-функции [https://api.jquery.com/text/ <code>text ()</code>], отличающийся от него тем, что текст скрытых ([https://api.jquery.com/hidden-selector/#hidden1 <code>:hidden</code>]) областей исключается из результата.
+
+Основное назначение — вычисление текста, сформированного на экране [[to_fill]] по шаблону с атрибутами <code>data-on</code> / <code>data-off</code>. Например, для того, чтобы скопировать его в заголовок web-страницы:
+
+ $('head title').text ($('.main-title').visibleText ())
