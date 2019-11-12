@@ -11,7 +11,7 @@
     <div class="drw form">
       ...
     </div>
-    <div class="drw table" height=*> &lt;!-- вот оно --&gt;
+    <div class="drw table" height=*>
       ...
     </div>
   </main>
