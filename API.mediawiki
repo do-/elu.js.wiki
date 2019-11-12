@@ -26,6 +26,7 @@
 
 == Управление окнами/вкладками ==
 * [[redirect]] — перенаправление текущего окна
+* [[recalc_rubber_panels]] — пересчёт <code>width=*</code> и <code>height=*</code>
 * [[open_tab]] — открытие новой вкладки
 * [[refreshOpener]] — обновление родительской вкладки 
 * [[$_SESSION.closeAllOnLogout]] — закрытие/очистка всех вкладок при [[$_SESSION.end]]
