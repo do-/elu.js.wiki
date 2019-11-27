@@ -138,7 +138,7 @@ HTML5 устанавливает два способа связать элеме
     <option data-list=voc_orgs.items data-text=label data-value=id>
   </select>
 
-  <label>
+  <label> <! -- будет подставлен атрибут for=position -- >
     <input name=position />
   </label> 
 </pre>
