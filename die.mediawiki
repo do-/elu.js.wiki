@@ -6,14 +6,12 @@
 Пример:
 
 <pre>
+let data = values ($this)    
 
-    let data = values ($this)    
-
-    if (action == 'assign') {
-        if (!data.id_user_to) die ('id_user_to', 'Вы забыли указать адресата')
-    }
-    else {    
-        if (data.id_user_to && !data.label) die ('label', 'Напишите что-нибудь, пожалуйста')
-    }        
-
+if (action == 'assign') {
+    if (!data.id_user_to) die ('id_user_to', 'Вы забыли указать адресата')
+}
+else {    
+    if (data.id_user_to && !data.label) die ('label', 'Напишите что-нибудь, пожалуйста')
+}        
 </pre>
