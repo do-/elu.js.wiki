@@ -34,7 +34,7 @@
 
 Функция values возвращает js-объект, ключами которого являются имена (атрибут name) полей <code>input</code> (кроме <code>type=password</code>), <code>textarea</code> и <code>select</code>. 
 
-Значениями для всех полей, кроме <code>input type=checkbox</code> является то, что возвращает для них функция jQuery.val().
+Значениями для всех полей, кроме <code>input type=checkbox</code>, является то, что возвращает для них функция jQuery.val().
 
 Что касается <code>checkbox</code>'ов — они обрабатываются по-разному:
 * <code>checkbox</code> без атрибута <code>value</code> считается скалярным полем (переключателем — поле с таким <code>name</code> на форме должно быть только одно), ему соответствует числовое значение <code>0</code> либо <code>1</code>;
