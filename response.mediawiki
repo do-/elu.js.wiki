@@ -1,29 +1,52 @@
-[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise Promise]-обёртка над функцией [[query]].
+Запуск AJAX-запроса на JSON-данные, базовая обработка ответа.
 
-Пример использования:
+= Пример =
 
-<pre>
-$_DO.update_user_new = async function (e) {
+Допустим, [[$_REQUEST]] имеет значение:
 
-    let f = w2ui ['users_new_form']
+ $_REQUEST = {
+  type: "stat_form_0609204",
+  _secret: ['passwd']
+ }
 
-    let v = f.values ()
-    
-    if (!v.id_role) die ('id_role', 'Укажите, пожалуйста, роль')
-    if (!v.label)   die ('label', 'Укажите, пожалуйста, ФИО пользователя')
-    if (!v.login)   die ('login', 'Укажите, пожалуйста, login пользователя')
-    
-    f.lock ()
+Тогда вызов
 
-    let data = await response ({action: 'create'}, {data: v})
+ await response ({action: 'update'}, {data: {
+  name: "v_03_01",
+  value: 123,
+  passwd: "p4$$w0rd"
+ }})
 
-    w2popup.close ()
-        
-    let grid = w2ui ['usersGrid']
-    
-    grid.reload (grid.refresh)
+инициирует POST-запрос на URL со строкой запроса 
 
-    w2confirm ('Пользователь зарегистрирован. Открыть его карточку?').yes (function () {openTab ('/users/' + data.uuid)})
+ ?type=stat_form_0609204&action=update 
 
-}
-</pre>
+телом
+
+ {"data":{"name":"v_03_01",value:123}}
+
+и дополнительным HTTP-заголовком
+
+ X-Request-Param-passwd: "p4$$w0rd"
+
+Если полученный ответ будет иметь код 200 OK, тип application/json и содержимое 
+
+ {"success":true, "content": {...}}
+
+то содержимое <code>content</code> будет выдано в качестве результата. При нарушении хотя бы одного из перечисленных условий будет сгенерировано исключение, предварительно обработанное функцией <code>$_DO.apologize</code>.
+
+=Параметры=
+
+==1-й параметр — type/id/action/part==
+
+1-м параметром передаётся объект для формирования целевого URL функцией [[dynamicURL]].
+
+Он может содержать ключи <code>type</code>, <code>id</code>, <code>action</code> и <code>part</code>. Для неупомянутых полей используются одноимённые компоненты [[$_REQUEST]]. Если этот параметр опущен, соответственно, URL формируется прямо из [[$_REQUEST]].
+
+Иногда требуется послать AJAX-запрос безо всяких параметров: для поддержания сессии в отсутствие действий пользователя. При этом следует явно указать <code>{type:undefined}</code>. Впрочем, для таких запросов предусмотрена специальная API-функция [[$_SESSION.keepAlive]].
+
+==2-й параметр — данные запроса==
+
+Это объект, содержимое которого будет передано в формате JSON в теле POST-запроса и, частично ($_REQUEST._secret), в HTTP-заголовках. То есть параметры запроса, отличные от базовых <code>type</code>, <code>id</code>, <code>action</code> и <code>part</code>.
+
+Если эти данные требуется брать из полей ввода — можно воспользоваться функцией [[values]]. Если никаких дополнительных параметров не требуется — параметр может быть опущен.
