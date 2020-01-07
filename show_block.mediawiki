@@ -45,7 +45,8 @@ $_GET.user = async function (o) {
 
     let data = await response ({type: 'users'}) // AJAX-запрос /back?type=users?id=...    
 
-    data.active_tab = $_LOCAL.get ('user.active_tab') || 'user_options' // добавление данных из localStorage
+    data.active_tab = $_LOCAL.get ('user.active_tab') || 'user_options' 
+      // добавление данных из localStorage
 
     $('body').data ('data', data) // сохранение переменной в контексте страницы
 
