@@ -267,8 +267,10 @@ HTML5 устанавливает два способа связать элеме
 
 Например, для шаблона <code>$view</code> с фрагментом
 
+<pre>
  <progress name=percentage min=0 max=100 />
  <span data-text=ts_eta data-ts />
+</pre>
 
 вызовы
 
