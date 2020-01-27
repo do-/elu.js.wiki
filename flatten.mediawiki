@@ -43,22 +43,22 @@
 
 <pre>
 {
-OrgVersion.IsActual                   : true
-OrgVersion.Legal.Address              : "-"
-OrgVersion.Legal.FullName             : "Государственное бюджетное..."
-OrgVersion.Legal.INN                  : "7733902394"
-OrgVersion.Legal.KPP                  : "773301001"
-OrgVersion.Legal.OGRN                 :"5147746350230"
-OrgVersion.Legal.OKOPF                :"12300"
-OrgVersion.Legal.ShortName            :" ГБУ..."
-OrgVersion.orgVersionGUID             :"bdd82425-c10c-4e60-8d60-2d2b0f142195"
-OrgVersion.registryOrganizationStatus : "P"
-isRegistered                          : true
-orgPPAGUID                            : "b633406e-d444-445d-82c8-38d7229f04ba"
-orgRootEntityGUID                     : "bdd82425-c10c-4e60-8d60-2d2b0f142195"
-organizationRoles.0.Code              : "19"
-organizationRoles.0.GUID              : "9542a1a1-90ff-42e6-8e74-cec8c35dd920"
-organizationRoles.0.Name              : "Товарищество собственников жилья"
-organizationRoles.length              : 1
+  "OrgVersion.IsActual"                   : true,
+  "OrgVersion.Legal.Address"              : "-",
+  "OrgVersion.Legal.FullName"             : "Государственное бюджетное...",
+  "OrgVersion.Legal.INN"                  : "7733902394",
+  "OrgVersion.Legal.KPP"                  : "773301001",
+  "OrgVersion.Legal.OGRN"                 : "5147746350230",
+  "OrgVersion.Legal.OKOPF"                : "12300",
+  "OrgVersion.Legal.ShortName"            : " ГБУ...",
+  "OrgVersion.orgVersionGUID"             : "bdd82425-c10c-4e60-8d60-2d2b0f142195",
+  "OrgVersion.registryOrganizationStatus" : "P",
+  "isRegistered"                          : true,
+  "orgPPAGUID"                            : "b633406e-d444-445d-82c8-38d7229f04ba",
+  "orgRootEntityGUID"                     : "bdd82425-c10c-4e60-8d60-2d2b0f142195",
+  "organizationRoles.0.Code"              : "19",
+  "organizationRoles.0.GUID"              : "9542a1a1-90ff-42e6-8e74-cec8c35dd920",
+  "organizationRoles.0.Name"              : "Товарищество собственников жилья",
+  "organizationRoles.length"              : 1,
 }
 </pre>
