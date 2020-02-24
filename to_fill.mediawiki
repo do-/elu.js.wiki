@@ -61,6 +61,10 @@
 
 В каждой группе полей типа <code>radio</code> для 1-го элемента, подходящего по значению, устанавливается свойство<code>checked</code>.
 
+Поля типа <code>checkbox</code> обрабатываются двояко:
+* <code>checkbox</code> без атрибута <code>value</code> (одиночный флажок) отмечается, если компонента <code>data</code> с ключом, соответствующим его атрибуту <code>name</code>, имеет значение <code>1</code> (числовое или строковое);
+* <code>checkbox</code> без атрибута <code>value</code> (элемент группы опций) отмечается, если компонента <code>data</code> с ключом, соответствующим его атрибуту <code>name</code>, является массивом, содержащим <code>value</code>.
+
 Для полей типа <code>select</code>:
 * если у первой опции отсутствует атрибут <code>value</code>, то приписывается <code>value=""</code> и эта опция выбирается для значений <code>null</code>;
 * для опций с <code>data-list</code> по умолчанию принимается <code>data-value="id" data-text="label"</code>.
