@@ -100,5 +100,5 @@ $_DO.execute_login = async function (e) {
 Если вы хотите, чтобы при явном завершении сессии все окна (вкладки) браузера, связанные с приложением, оказались закрыты или как минимум очищены, следует воспользоваться функцией [[$_SESSION.closeAllOnLogout]], прописав её в <code>app/handler.js</code> на прослушивание localStorage.
 
 <pre>
-    window.addEventListener ('storage', $_SESSION.closeAllOnLogout)
+  window.addEventListener ('storage', $_SESSION.closeAllOnLogout)
 </pre>
