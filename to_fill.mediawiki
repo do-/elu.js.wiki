@@ -552,7 +552,7 @@ HTML5 устанавливает два способа связать элеме
 
   <p data-list=line data-text=label>
 
-  <!-- ... превращается в... -->
+  <! -- ... превращается в... -- >
 
   <template data-list=line>
     <p data-text=label>
