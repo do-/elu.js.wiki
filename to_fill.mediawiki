@@ -531,3 +531,31 @@ HTML5 устанавливает два способа связать элеме
    </tr>
  </table>
 </pre>
+
+Если требуется растиражировать не отдельный элемент, а последовательность, следует обернуть их в тег [https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template <code>TEMPLATE</code>]:
+
+<pre>
+  <template data-list=notes>
+    <tr>
+      <td data-text=dt data-date>
+      <td data-text=user.label>
+    </tr>
+    <tr>
+      <td colspan data-text=comment>
+    </tr>
+  </template>
+</pre>
+
+Оборачивание в <code>TEMPLATE</code> имеет смысл и для одиночных элементов: разделение оператора цикла и его тела может улучшить читаемость кода. С технической точки зрения такое разделение происходит всегда: теги, отличные от <code>TEMPLATE</code>, процедура <code>to_fill</code> дооформляет самостоятельно.
+
+<pre>
+
+  <p data-list=line data-text=label>
+
+  <!-- ... превращается в... -->
+
+  <template data-list=line>
+    <p data-text=label>
+  </template>
+
+</pre>
