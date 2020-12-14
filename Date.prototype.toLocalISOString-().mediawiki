@@ -1,1 +1,5 @@
 Стандартный метод [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString <code>toISOString</code>] встроенного объекта <code>Date</code> всегда форматирует дату с буквой <code>Z</code> на конце, то есть время приводит по Гринвичу.
+
+Аналогичного метода для текущего часового пояса в спецификации почему-то не предусмотрено. В elu.js этот пробел восполнен:
+
+ 
