@@ -28,3 +28,4 @@ elu.js — это клиентская js-библиотека для разра
 * [[$_DRAW]] — процедуры отрисовки
 == Разное ==
 * [[new_uuid]] — генератор UUID
+* [[Date.prototype.toLocalISOString ()]] — как toISOString (), только в текущем часовом поясе
