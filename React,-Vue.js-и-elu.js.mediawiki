@@ -26,4 +26,4 @@
 
 ===Что ещё может упоминаться===
 
-* [https://ant.design/ Ant Design], или antd -- Web-дизайн собственной информационной системы широко известной организации ([https://intl.alipay.com/ Ali Pay]), реализованный в виде набора низкоуровневых React-компомент: кнопки, поля ввода и т. п.
+* [https://ant.design/ Ant Design], или antd -- Web-дизайн собственной информационной системы [https://www.antgroup.com/en Ant Group]: оператора мощнейшей китайской независимой финансовой системы [https://intl.alipay.com/ Ali Pay] (у которой, правда, в последнее время [https://www.forbes.ru/newsroom/milliardery/413189-gordynya-ma-prevratilas-v-smirenie-kak-neostorozhnoe-vystuplenie большие проблемы]), реализованный в виде набора низкоуровневых React-компомент: кнопки, поля ввода и т. п.
