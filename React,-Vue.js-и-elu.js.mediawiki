@@ -10,5 +10,4 @@
 
 * [https://angular.io/ Angular] - платформа, с 2016 года продвигаемая Google, взамен ранее раскручивавшейся [https://angularjs.org/ AngularJS], ныне [https://blog.angular.io/stable-angularjs-and-long-term-support-7e077635ee9c отправленной] на заслуженный support. Данное ПО упомянуто здесь лишь вскользь. Общедоступные проекты Google, базирующихся на Angular, автору не известны.
 
-
-
+* [https://reactjs.org/ React] - платформа, развиваемая с 2013 года и используемая Facebook для своего основного продукта.
