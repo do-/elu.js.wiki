@@ -1,0 +1,1 @@
+Возвращает [https://www.rfc-editor.org/rfc/rfc4122.txt RFC 4122].
