@@ -1,1 +1,11 @@
-Возвращает [https://www.rfc-editor.org/rfc/rfc4122.txt RFC 4122].
+Возвращает <code>true</code> или <code>false</code> в зависимости от того, удовлетворяет ли аргумент [https://www.rfc-editor.org/rfc/rfc4122.txt RFC 4122].
+
+Пример:
+
+<pre>
+onSearch: e => {        
+  for (let i of e.searchData)         		
+    if (i.field == 'guid_fias' && i.operator == 'is' && !is_uuid (i.value))         		
+      die ('guid_fias', 'Некорректное значение GUID')        	
+},
+</pre>
