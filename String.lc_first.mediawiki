@@ -1,0 +1,5 @@
+Перевод в нижний регистр первого символа строки.
+
+Аналог функции [https://perldoc.perl.org/functions/lcfirst <code>lcfirst</code>] Perl 5.
+
+ let lp = position.lc_first () // Начальник отдела ОТК -> начальник отдела ОТК
