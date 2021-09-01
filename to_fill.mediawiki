@@ -415,6 +415,17 @@
  </select>
 </pre>
 
+=== data-disabled-on / data-disabled-off : переключатели disabled ===
+
+Атрибут <code>data-disabled-on</code>, указанный для поля ввода, устанавливает <code>data-disabled-on</code> в зависимости от указанного поля <code>data</code>, в том числе вложенного:
+
+<pre>
+<input
+  name=id_org_payer 
+  data-disabled-on=record.is_payer_org_fixed
+>
+</pre>
+
 === ._fields: схема данных ===
 
 Помимо значений, <code>to_fill</code> расставляет в <code>input</code> и <code>textarea</code> дополнительные атрибуты на основании описания схемы данных, присланной с сервера. Для этого объект должен содержать поле <code>_fields</code> следующего вида:
